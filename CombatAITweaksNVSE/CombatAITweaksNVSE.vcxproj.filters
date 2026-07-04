@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="internal">
+      <UniqueIdentifier>{BF87256E-36DF-4C9B-A752-610620726D78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="internal\CombatAITweaks">
+      <UniqueIdentifier>{C128E3F6-630F-4462-8152-A9D3FEF40201}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="internal\CombatAITweaks\ColdLoadAmmoFix.cpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\CombatAITweaks\CombatAITweaks.cpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\CombatAITweaks\Config.cpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\CombatAITweaks\ExplosiveMinRange.cpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\CombatAITweaks\Melee.cpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\CombatAITweaks\Patching.cpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\CombatAITweaks\Targeting.cpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\CombatAITweaks\Timers.cpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClCompile>
+    <ClCompile Include="internal\CombatAITweaks\WeaponPickup.cpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="internal\CombatAITweaks\ColdLoadAmmoFix.hpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\CombatAITweaks\CombatAITweaks.hpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\CombatAITweaks\Config.hpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\CombatAITweaks\ExplosiveMinRange.hpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\CombatAITweaks\Melee.hpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\CombatAITweaks\Patching.hpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\CombatAITweaks\Targeting.hpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\CombatAITweaks\Timers.hpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\CombatAITweaks\Types.hpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClInclude>
+    <ClInclude Include="internal\CombatAITweaks\WeaponPickup.hpp">
+      <Filter>internal\CombatAITweaks</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="CombatAITweaksNVSE.def" />
+  </ItemGroup>
+</Project>

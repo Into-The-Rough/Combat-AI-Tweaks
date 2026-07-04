@@ -1,0 +1,4 @@
+LIBRARY CombatAITweaksNVSE
+EXPORTS
+    NVSEPlugin_Query
+    NVSEPlugin_Load

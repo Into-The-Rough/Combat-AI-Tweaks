@@ -1,0 +1,3 @@
+Begin Function {}
+ReloadPluginConfig "CombatAITweaksNVSE"
+End

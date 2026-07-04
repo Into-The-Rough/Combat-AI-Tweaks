@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <ProjectGuid>{E4B3DAD5-B05D-4658-8DB4-7942A4B15AA1}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>CombatAITweaksNVSE</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>CombatAITweaksNVSE</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(ProjectDir)..\Release\</OutDir>
+    <IntDir>$(ProjectDir)..\Release\obj\CombatAITweaksNVSE\</IntDir>
+    <TargetName>CombatAITweaksNVSE</TargetName>
+    <TargetExt>.dll</TargetExt>
+    <PostBuildEventUseInBuild>true</PostBuildEventUseInBuild>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;WIN32_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>false</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)internal;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <Optimization>MinSpace</Optimization>
+      <FavorSizeOrSpeed>Size</FavorSizeOrSpeed>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <ExceptionHandling>false</ExceptionHandling>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>CombatAITweaksNVSE.def</ModuleDefinitionFile>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Message>Installing DLL...</Message>
+      <Command>copy "$(TargetPath)" "D:\Modding\VNV\mods\CombatAITweaksNVSE\NVSE\Plugins\$(TargetFileName)" /Y
+copy "$(TargetDir)$(TargetName).pdb" "D:\Modding\VNV\mods\CombatAITweaksNVSE\NVSE\Plugins\$(TargetName).pdb" /Y
+xcopy "$(ProjectDir)..\resources\*" "D:\Modding\VNV\mods\CombatAITweaksNVSE\" /S /Y /D</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="internal\CombatAITweaks\ColdLoadAmmoFix.cpp" />
+    <ClCompile Include="internal\CombatAITweaks\CombatAITweaks.cpp" />
+    <ClCompile Include="internal\CombatAITweaks\Config.cpp" />
+    <ClCompile Include="internal\CombatAITweaks\EvpCombatFix.cpp" />
+    <ClCompile Include="internal\CombatAITweaks\ExplosiveMinRange.cpp" />
+    <ClCompile Include="internal\CombatAITweaks\Melee.cpp" />
+    <ClCompile Include="internal\CombatAITweaks\Patching.cpp" />
+    <ClCompile Include="internal\CombatAITweaks\Targeting.cpp" />
+    <ClCompile Include="internal\CombatAITweaks\Timers.cpp" />
+    <ClCompile Include="internal\CombatAITweaks\WeaponPickup.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="internal\CombatAITweaks\ColdLoadAmmoFix.hpp" />
+    <ClInclude Include="internal\CombatAITweaks\CombatAITweaks.hpp" />
+    <ClInclude Include="internal\CombatAITweaks\Config.hpp" />
+    <ClInclude Include="internal\CombatAITweaks\EvpCombatFix.hpp" />
+    <ClInclude Include="internal\CombatAITweaks\ExplosiveMinRange.hpp" />
+    <ClInclude Include="internal\CombatAITweaks\Melee.hpp" />
+    <ClInclude Include="internal\CombatAITweaks\Patching.hpp" />
+    <ClInclude Include="internal\CombatAITweaks\Targeting.hpp" />
+    <ClInclude Include="internal\CombatAITweaks\Timers.hpp" />
+    <ClInclude Include="internal\CombatAITweaks\Types.hpp" />
+    <ClInclude Include="internal\CombatAITweaks\WeaponPickup.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="CombatAITweaksNVSE.def" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
