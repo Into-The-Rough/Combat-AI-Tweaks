@@ -3,10 +3,13 @@
 	"displayName": "Combat AI Tweaks",
 	"description": "Configure NPC combat AI behaviour",
 	"saveFile": "CombatAITweaksNVSE.ini",
-	"minMCMVersion": 1.00,
-	"minModVersion": 1.00,
+	"minMCMVersion": 1.0,
+	"minModVersion": 1.0,
 	"requirements": [
-		{ "type": "file", "file": "NVSE/Plugins/scripts/ln_combataitweaksnvse-mcm.txt" }
+		{
+			"type": "file",
+			"file": "NVSE/Plugins/scripts/ln_combataitweaksnvse-mcm.txt"
+		}
 	],
 	"submenus": {
 		"1": {
@@ -25,7 +28,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Delay before NPCs act when combat starts (vanilla: 0.1). WARNING: 0 makes procedures race the weapon draw anim - sideways weapons after quickload",
-					"vars": [{ "configINI": "Timers:fInitialPlanTimer", "default": 0.1 }],
+					"vars": [
+						{
+							"configINI": "Timers:fInitialPlanTimer",
+							"default": 0.1
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.1,
@@ -38,8 +46,13 @@
 					"title": "Plan Change Timer",
 					"type": 2.5,
 					"enable": 1,
-					"mouse": "Delay before NPCs switch tactics mid-combat (vanilla: 1.0). WARNING: Values below 0.5 can cause weapon equip loops",
-					"vars": [{ "configINI": "Timers:fPlanChangeTimer", "default": 0.5 }],
+					"mouse": "Delay before NPCs switch tactics mid-combat (vanilla: 1.0). WARNING: values below 0.5 can cause weapon equip loops. Recent JohnnyGuitar builds add a fCombatPlanChangeTimer game setting that overrides this one",
+					"vars": [
+						{
+							"configINI": "Timers:fPlanChangeTimer",
+							"default": 0.5
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.05,
@@ -52,8 +65,13 @@
 					"title": "Suppressive Fire Timer",
 					"type": 2.5,
 					"enable": 1,
-					"mouse": "How long NPCs keep shooting when they lose line of sight (vanilla: 2.0)",
-					"vars": [{ "configINI": "Timers:fSuppressiveFireTimer", "default": 1.0 }],
+					"mouse": "How long NPCs keep shooting when they lose line of sight (vanilla: 2.0). Recent JohnnyGuitar builds change the same code, so set this in one place only",
+					"vars": [
+						{
+							"configINI": "Timers:fSuppressiveFireTimer",
+							"default": 1.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.1,
@@ -67,7 +85,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Delay before NPCs give up on an unreachable target (vanilla: 2.0)",
-					"vars": [{ "configINI": "Timers:fTargetUnreachableTimer", "default": 1.0 }],
+					"vars": [
+						{
+							"configINI": "Timers:fTargetUnreachableTimer",
+							"default": 1.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.1,
@@ -94,7 +117,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Minimum lunge distance multiplier. NPCs pick a random value between min and max (vanilla: flat 1.25x)",
-					"vars": [{ "configINI": "Melee:fLungeMultMin", "default": 1.25 }],
+					"vars": [
+						{
+							"configINI": "Melee:fLungeMultMin",
+							"default": 1.25
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.05,
@@ -107,7 +135,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Maximum lunge distance multiplier. NPCs pick a random value between min and max (vanilla: flat 1.25x)",
-					"vars": [{ "configINI": "Melee:fLungeMultMax", "default": 1.75 }],
+					"vars": [
+						{
+							"configINI": "Melee:fLungeMultMax",
+							"default": 1.75
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.05,
@@ -120,7 +153,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Distance multiplier for melee look-at check (vanilla: 2.25)",
-					"vars": [{ "configINI": "Melee:fEngagementDistanceMult", "default": 2.25 }],
+					"vars": [
+						{
+							"configINI": "Melee:fEngagementDistanceMult",
+							"default": 2.25
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.05,
@@ -146,7 +184,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "NPCs won't search for better weapons if attacked within this many seconds. Prevents suicidal behaviour like running to grab a gun while being shot. Set to 0 to disable",
-					"vars": [{ "configINI": "WeaponPickup:fUnderFireCooldown", "default": 1.5 }],
+					"vars": [
+						{
+							"configINI": "WeaponPickup:fUnderFireCooldown",
+							"default": 1.5
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.5,
@@ -165,7 +208,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "LOS fraction threshold for suppressive fire (vanilla: 0.5). If NPC has at least this much clear line to any valid target, keep firing",
-					"vars": [{ "configINI": "Ranged:fSuppressiveFireLOSFraction", "default": 0.5 }],
+					"vars": [
+						{
+							"configINI": "Ranged:fSuppressiveFireLOSFraction",
+							"default": 0.5
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.05,
@@ -177,15 +225,25 @@
 					"title": "Fix Explosive Min Range",
 					"type": 5,
 					"enable": 1,
-					"mouse": "Fix NPCs holding explosive weapons they can't fire at close range. Vanilla only checks MaxRange when picking weapons, never MinRange. Set to 0 to disable",
-					"vars": [{ "configINI": "Ranged:bFixExplosiveMinRange", "default": 1 }]
+					"mouse": "Stops NPCs holding explosive weapons they cannot fire at close range. Turning this off takes effect immediately, turning it back on needs a restart",
+					"vars": [
+						{
+							"configINI": "Ranged:bFixExplosiveMinRange",
+							"default": 1
+						}
+					]
 				},
 				"6": {
 					"title": "Weapon Switch Cooldown",
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Seconds to suppress weapon re-evaluation after explosives are demoted. Prevents holster/draw thrashing when NPC commits to melee. Set to 0 to disable",
-					"vars": [{ "configINI": "Ranged:fWeaponSwitchCooldown", "default": 3.0 }],
+					"vars": [
+						{
+							"configINI": "Ranged:fWeaponSwitchCooldown",
+							"default": 3.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.5,
@@ -199,7 +257,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Extends how long the too-close explosive demotion stays active between combat inventory updates (timeout = max of this and Weapon Switch Cooldown, +1s)",
-					"vars": [{ "configINI": "Ranged:fHolsterGracePeriod", "default": 2.0 }],
+					"vars": [
+						{
+							"configINI": "Ranged:fHolsterGracePeriod",
+							"default": 2.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.5,
@@ -212,8 +275,13 @@
 					"title": "Explosive Caution Mult",
 					"type": 2.5,
 					"enable": 1,
-					"mouse": "Multiplier on the explosive danger zone. 0=NPCs always fire (vanilla freeze returns), 1=engine default safety margin, 2=NPCs back off further, 100=effectively never fire explosives",
-					"vars": [{ "configINI": "Ranged:fExplosiveCautionMult", "default": 1.0 }],
+					"mouse": "Multiplier on the explosive danger zone. 0 = never demote and ignore the engine self-damage check, 0.5 = aggressive with a smaller danger zone, 1 = engine default (recommended), 2 = cautious",
+					"vars": [
+						{
+							"configINI": "Ranged:fExplosiveCautionMult",
+							"default": 1.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.1,
@@ -227,14 +295,24 @@
 					"type": 5,
 					"enable": 1,
 					"mouse": "Fix cold-loaded combat saves where NPCs have equipped ammo but do not fire",
-					"vars": [{ "configINI": "Ranged:bFixColdLoadCurrentAmmo", "default": 1 }]
+					"vars": [
+						{
+							"configINI": "Ranged:bFixColdLoadCurrentAmmo",
+							"default": 1
+						}
+					]
 				},
 				"10": {
 					"title": "Ammo Fix Delay",
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Seconds after save load or new game before the cold-load ammo repair can run. Config reload does not restart this timer. 0 means immediate",
-					"vars": [{ "configINI": "Ranged:fColdLoadCurrentAmmoFixDelay", "default": 0.5 }],
+					"vars": [
+						{
+							"configINI": "Ranged:fColdLoadCurrentAmmoFixDelay",
+							"default": 0.5
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.1,
@@ -244,11 +322,54 @@
 					}
 				},
 				"11": {
+					"title": "Ammo Fix Window",
+					"type": 2.5,
+					"enable": 1,
+					"mouse": "How long after a load the cold-load ammo repair stays armed. The broken state is baked into the save so it only needs a few seconds. 0 = stay armed all session, which turns every dry fire into a forced reload",
+					"vars": [
+						{
+							"configINI": "Ranged:fColdLoadCurrentAmmoFixWindow",
+							"default": 10.0
+						}
+					],
+					"scale": {
+						"valueDecimal": 1,
+						"valueIncrement": 1.0,
+						"valueMin": 0.0,
+						"valueMax": 60.0,
+						"suffix": "s"
+					}
+				},
+				"12": {
 					"title": "Fix EVP Combat Interrupt",
 					"type": 5,
 					"enable": 1,
-					"mouse": "Defer scripted evp/ResetAI for actors in combat until combat ends. Vanilla applies them immediately, stopping and restarting combat - companions holster and redraw every few seconds",
-					"vars": [{ "configINI": "CombatState:bFixEvpCombatInterrupt", "default": 1 }]
+					"mouse": "Rate-limits repeated EvaluatePackage / ResetAI on an actor in combat. Both stop and restart combat, so a script firing one every tick makes NPCs holster and redraw on loop. Repeats are throttled, never dropped, so quest scripts still work",
+					"vars": [
+						{
+							"configINI": "CombatState:bFixEvpCombatInterrupt",
+							"default": 1
+						}
+					]
+				},
+				"13": {
+					"title": "EVP Repeat Window",
+					"type": 2.5,
+					"enable": 1,
+					"mouse": "Seconds before a repeated EvaluatePackage or ResetAI on the same in-combat actor applies again. Throttled requests are not lost, they apply as soon as the window passes. 0 applies everything immediately",
+					"vars": [
+						{
+							"configINI": "CombatState:fEvpResetRepeatWindow",
+							"default": 2.0
+						}
+					],
+					"scale": {
+						"valueDecimal": 2,
+						"valueIncrement": 0.1,
+						"valueMin": 0.0,
+						"valueMax": 10.0,
+						"suffix": "s"
+					}
 				}
 			}
 		},
@@ -268,7 +389,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "NPCs prioritise finishing off wounded targets below this health % (0-100). Makes combat more decisive - wounded enemies get focused down",
-					"vars": [{ "configINI": "Targeting:fFinishOffThreshold", "default": 25.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fFinishOffThreshold",
+							"default": 25.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 5,
@@ -282,7 +408,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Score bonus for low-health targets (higher = more priority). For reference: distance bonus maxes around 50-100, current target bonus ~50. Set to 0 to disable",
-					"vars": [{ "configINI": "Targeting:fFinishOffBonus", "default": 75.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fFinishOffBonus",
+							"default": 75.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 25,
@@ -300,7 +431,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Score bonus for targets the NPC can see (vanilla: 1000)",
-					"vars": [{ "configINI": "Targeting:fLOSBonus", "default": 1000.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fLOSBonus",
+							"default": 1000.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 50,
@@ -313,7 +449,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Score bonus for the current target after it breaks line of sight. 500 is recommended, 1000 restores vanilla, 1500+ keeps pressure on last-seen targets",
-					"vars": [{ "configINI": "Targeting:fLOSBufferBonus", "default": 500.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fLOSBufferBonus",
+							"default": 500.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 50,
@@ -326,7 +467,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Score bonus for detected targets (vanilla: 100)",
-					"vars": [{ "configINI": "Targeting:fDetectedBonus", "default": 100.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fDetectedBonus",
+							"default": 100.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 25,
@@ -339,7 +485,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Score bonus for keeping the current target - prevents rapid switching (vanilla: 100)",
-					"vars": [{ "configINI": "Targeting:fCurrentTargetBonus", "default": 50.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fCurrentTargetBonus",
+							"default": 50.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 25,
@@ -352,7 +503,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Score bonus when NPC and target use same weapon type (vanilla: 100)",
-					"vars": [{ "configINI": "Targeting:fSameWeaponBonus", "default": 100.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fSameWeaponBonus",
+							"default": 100.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 25,
@@ -365,7 +521,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Base planner cost for ranged, explosive, and grenade attacks from cover. Lower means more cover priority after the combat-style cover roll succeeds. Vanilla: 1.0",
-					"vars": [{ "configINI": "Targeting:fCoverAttackActionCost", "default": 0.75 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fCoverAttackActionCost",
+							"default": 0.75
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.25,
@@ -391,7 +552,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Max proximity score - scaled 0-1 by distance (vanilla: 1000)",
-					"vars": [{ "configINI": "Targeting:fProximityWeight", "default": 1000.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fProximityWeight",
+							"default": 1000.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 50,
@@ -404,7 +570,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Reference distance for proximity calculation in units (vanilla: 2048). Also controls the squared normalization cap",
-					"vars": [{ "configINI": "Targeting:fMaxTargetDistance", "default": 2048.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fMaxTargetDistance",
+							"default": 2048.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 64,
@@ -417,7 +588,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Radius for unreachable location check in units (vanilla: 256)",
-					"vars": [{ "configINI": "Targeting:fUnreachableCheckDist", "default": 256.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fUnreachableCheckDist",
+							"default": 256.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 64,
@@ -435,7 +611,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Seconds to keep targeting after losing line of sight (vanilla: 2.0)",
-					"vars": [{ "configINI": "Targeting:fLOSBufferTime", "default": 2.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fLOSBufferTime",
+							"default": 2.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.5,
@@ -449,7 +630,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Seconds before a lost target is removed from the target list (vanilla: 30)",
-					"vars": [{ "configINI": "Targeting:fTargetLostTime", "default": 30.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fTargetLostTime",
+							"default": 30.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 5,
@@ -463,7 +649,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Seconds between combat group target-list and attacker-count refreshes (vanilla: 2.0, suggested: 1.0)",
-					"vars": [{ "configINI": "Targeting:fCombatGroupUpdateTimer", "default": 1.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fCombatGroupUpdateTimer",
+							"default": 1.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 2,
 						"valueIncrement": 0.25,
@@ -490,7 +681,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Score penalty for unreachable locations (vanilla: 2000)",
-					"vars": [{ "configINI": "Targeting:fUnreachablePenalty", "default": 2000.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fUnreachablePenalty",
+							"default": 2000.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 100,
@@ -503,7 +699,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Score penalty when NPC can't pathfind to target's space (vanilla: 2500)",
-					"vars": [{ "configINI": "Targeting:fNoNavmeshPenalty", "default": 2500.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fNoNavmeshPenalty",
+							"default": 2500.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 100,
@@ -516,7 +717,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Score penalty for dead or knocked out targets (vanilla: 500)",
-					"vars": [{ "configINI": "Targeting:fDeadKOPenalty", "default": 500.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fDeadKOPenalty",
+							"default": 500.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 50,
@@ -529,7 +735,12 @@
 					"type": 2.5,
 					"enable": 1,
 					"mouse": "Score penalty for fleeing targets (vanilla: 500)",
-					"vars": [{ "configINI": "Targeting:fFleeingPenalty", "default": 500.0 }],
+					"vars": [
+						{
+							"configINI": "Targeting:fFleeingPenalty",
+							"default": 500.0
+						}
+					],
 					"scale": {
 						"valueDecimal": 0,
 						"valueIncrement": 50,

@@ -58,12 +58,12 @@ __declspec(naked) void Hook_LungeMultiplier()
 void InitHooks()
 {
     WriteRelJumpChecked(0x9CEC5B, (UInt32)Hook_LungeMultiplier,
-        "\xD9\x45\x08\xD9\x45\x0C\xDC\x0D\x98\x17\x02\x01\xDE\xD9\xDF\xE0\xF6\xC4\x05\x7A\x0C\xC7\x85\x7C\xFF\xFF\xFF\x01\x00\x00\x00", 31);
+        "\xD9\x45\x08\xD9\x45\x0C\xDC\x0D\x98\x17\x02\x01\xDE\xD9\xDF\xE0\xF6\xC4\x05\x7A\x0C\xC7\x85\x7C\xFF\xFF\xFF\x01\x00\x00\x00", 31, "Melee lunge distance");
 
     //opcode-only checks so another mod redirecting the same operand is a clean last-write-wins
-    if (ExpectBytes(0x9CC41E, "\xDC\x0D", 2))
+    if (ExpectBytes(0x9CC41E, "\xDC\x0D", 2, "Melee engagement distance"))
         SafeWrite32(0x9CC41E + 2, (UInt32)&g_EngagementDistMult); //fmul m64 2.25 in attackmelee::update
-    if (ExpectBytes(0x98CDFD, "\xDC\x35", 2))
+    if (ExpectBytes(0x98CDFD, "\xDC\x35", 2, "Melee engagement distance"))
         SafeWrite32(0x98CDFD + 2, (UInt32)&g_EngagementDistMult); //fdiv m64 2.25 in combatgroup::98cd50
 }
 

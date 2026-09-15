@@ -24,6 +24,8 @@ static float g_ExplosiveCautionMult = 1.0f;
 
 static bool g_minRangeDemotionOccurred = false;
 
+static const char* const kFeature = "Explosive minimum range";
+
 struct ActorCombatStamp {
     UInt32 refID;
     DWORD time;
@@ -141,6 +143,7 @@ bool __cdecl CombatStamp_IsRecent(void* actor)
 
 bool __cdecl ShouldDemoteForBlastRadius(void* weapon, void* actor, float distSqr, float engineMinRange)
 {
+    if (!g_FixExplosiveMinRange) return false;
     if (g_ExplosiveCautionMult <= 0.0f) return false;
     if (!weapon) return false;
     typedef void* (__thiscall *GetProjectile)(void*, void*);
@@ -246,6 +249,7 @@ __declspec(naked) void Hook_UpdateInventory_MinRangeCheck()
 
 bool WeaponFailsMinRange(void* weapon, void* actor)
 {
+    if (!g_FixExplosiveMinRange) return false;
     if (g_ExplosiveCautionMult <= 0.0f) return false;
     if (!weapon) return false;
     if (!CombatStamp_IsRecent(actor)) return false;
@@ -302,10 +306,11 @@ static CheckExplosionAttack_t CheckExplosionAttack_Original_AttackRanged = (Chec
 bool CheckExplosionAttackHook(CheckExplosionAttack_t original, void* combatMgr, void* actor,
                               void* explosion, void* targetPos, float time)
 {
-    if (g_ExplosiveCautionMult < 1.0f)
-    {
+    //only bypass the engine self and ally damage gate when the feature is off,
+    //a caution mult below 1 means a smaller danger zone, not a licence to
+    //ignore friendly fire
+    if (g_FixExplosiveMinRange && g_ExplosiveCautionMult <= 0.0f)
         return true;
-    }
     return original(combatMgr, actor, explosion, targetPos, time);
 }
 
@@ -387,19 +392,21 @@ void InitHooks()
     if (!g_FixExplosiveMinRange) return;
 
     //the updateinventory patches stand or fall together, partial installs are worse than none
-    bool targetNopOk = ExpectBytes(0x999CE1, "\x0F\x84\x1D\x01\x00\x00", 6);
-    bool grenadeOk = ExpectBytes(0x999CF7, "\x0F\x85\x07\x01\x00\x00", 6);
-    bool minRangeOk = ExpectBytes(0x999DDD, "\x8B\x8D\x30\xFF\xFF\xFF", 6);
-    bool postEvalOk = ExpectBytes(0x99A24D, "\xE8\xEE\xDC\xF3\xFF", 5);
-    if (!targetNopOk || !grenadeOk || !minRangeOk || !postEvalOk)
+    if (!BytesMatch(0x999CE1, "\x0F\x84\x1D\x01\x00\x00", 6)
+        || !BytesMatch(0x999CF7, "\x0F\x85\x07\x01\x00\x00", 6)
+        || !BytesMatch(0x999DDD, "\x8B\x8D\x30\xFF\xFF\xFF", 6)
+        || !BytesMatch(0x99A24D, "\xE8\xEE\xDC\xF3\xFF", 5))
+    {
+        RecordPatchFailure(kFeature);
         return;
+    }
 
-    InstallCallHook(0x998CF2, (UInt32)Hook_CheckExplosionAttack_UpdateHigh, (UInt32*)&CheckExplosionAttack_Original_UpdateHigh);
-    InstallCallHook(0x99A213, (UInt32)Hook_CheckExplosionAttack_UpdateInventory, (UInt32*)&CheckExplosionAttack_Original_UpdateInventory);
-    InstallCallHook(0x99B780, (UInt32)Hook_CheckExplosionAttack_GrenadeLocationSearch1, (UInt32*)&CheckExplosionAttack_Original_GrenadeLocationSearch1);
-    InstallCallHook(0x99B87A, (UInt32)Hook_CheckExplosionAttack_GrenadeLocationSearch2, (UInt32*)&CheckExplosionAttack_Original_GrenadeLocationSearch2);
-    InstallCallHook(0x9CB3BE, (UInt32)Hook_CheckExplosionAttack_AttackGrenade, (UInt32*)&CheckExplosionAttack_Original_AttackGrenade);
-    InstallCallHook(0x9D1835, (UInt32)Hook_CheckExplosionAttack_AttackRanged, (UInt32*)&CheckExplosionAttack_Original_AttackRanged);
+    InstallCallHook(0x998CF2, (UInt32)Hook_CheckExplosionAttack_UpdateHigh, (UInt32*)&CheckExplosionAttack_Original_UpdateHigh, kFeature);
+    InstallCallHook(0x99A213, (UInt32)Hook_CheckExplosionAttack_UpdateInventory, (UInt32*)&CheckExplosionAttack_Original_UpdateInventory, kFeature);
+    InstallCallHook(0x99B780, (UInt32)Hook_CheckExplosionAttack_GrenadeLocationSearch1, (UInt32*)&CheckExplosionAttack_Original_GrenadeLocationSearch1, kFeature);
+    InstallCallHook(0x99B87A, (UInt32)Hook_CheckExplosionAttack_GrenadeLocationSearch2, (UInt32*)&CheckExplosionAttack_Original_GrenadeLocationSearch2, kFeature);
+    InstallCallHook(0x9CB3BE, (UInt32)Hook_CheckExplosionAttack_AttackGrenade, (UInt32*)&CheckExplosionAttack_Original_AttackGrenade, kFeature);
+    InstallCallHook(0x9D1835, (UInt32)Hook_CheckExplosionAttack_AttackRanged, (UInt32*)&CheckExplosionAttack_Original_AttackRanged, kFeature);
 
     PatchNopRange(0x999CE1, 0x999CE7);
     WriteRelJump(0x999CF7, (UInt32)Hook_UpdateInventory_GrenadeTypeCheck);
@@ -413,7 +420,7 @@ void InitHooks()
     InstallGetBestWeaponHook(kVtbl_Creature + kGetBestWeaponSlot, &GetBestWeapon_Original_Creature);
     InstallGetBestWeaponHook(kVtbl_PlayerCharacter + kGetBestWeaponSlot, &GetBestWeapon_Original_PlayerCharacter);
 
-    InstallCallHook(0x97B5D5, (UInt32)Hook_HandToHandCost_GetEquippedWeapon, (UInt32*)&GetEquippedWeapon_Original); //teammate fists gate in handtohand getcost
+    InstallCallHook(0x97B5D5, (UInt32)Hook_HandToHandCost_GetEquippedWeapon, (UInt32*)&GetEquippedWeapon_Original, kFeature); //teammate fists gate in handtohand getcost
 }
 
 }

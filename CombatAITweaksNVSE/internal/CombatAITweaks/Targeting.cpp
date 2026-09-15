@@ -96,22 +96,22 @@ __declspec(naked) void Hook_FinishOffBonus()
 
 void InitHooks()
 {
-    WriteRelJumpChecked(0x9870F1, (UInt32)Hook_FinishOffBonus, "\xD9\x45\x98\xD9\x45\xCC", 6);
+    WriteRelJumpChecked(0x9870F1, (UInt32)Hook_FinishOffBonus, "\xD9\x45\x98\xD9\x45\xCC", 6, "Finish off wounded targets");
 
     //opcode-only checks so another mod redirecting the same operand is a clean last-write-wins
-    if (ExpectBytes(0x987119, "\xDC\x25", 2))
+    if (ExpectBytes(0x987119, "\xDC\x25", 2, "Target lost time"))
         SafeWrite32(0x987119 + 2, (UInt32)&g_TargetLostTime);         //fsub m64 30.0 in evaluecombattargets
-    if (ExpectBytes(0x986F2C, "\xD8\x05", 2))
+    if (ExpectBytes(0x986F2C, "\xD8\x05", 2, "LOS buffer bonus"))
         SafeWrite32(0x986F2C + 2, (UInt32)&g_LOSBufferBonus);         //fadd m32 los buffer bonus in evaluecombattargets
-    if (ExpectBytes(0x987042, "\xD9\x05", 2))
+    if (ExpectBytes(0x987042, "\xD9\x05", 2, "Unreachable check distance"))
         SafeWrite32(0x987042 + 2, (UInt32)&g_UnreachableCheckDist_f); //fld m32 256.0 in evaluecombattargets
-    if (ExpectBytes(0x9D1674, "\xDC\x1D", 2))
+    if (ExpectBytes(0x9D1674, "\xDC\x1D", 2, "Suppressive fire LOS fraction"))
         SafeWrite32(0x9D1674 + 2, (UInt32)&g_LOSFraction);            //fcomp m64 0.5 in attackranged::update
-    if (ExpectBytes(0x986FEB, "\xDC\x35", 2))
+    if (ExpectBytes(0x986FEB, "\xDC\x35", 2, "Max target distance"))
         SafeWrite32(0x986FEB + 2, (UInt32)&g_MaxDistSqr_d);           //fdiv m64 4194304.0 in evaluecombattargets
-    if (ExpectBytes(0x986FD4, "\xD9\x05", 2))
+    if (ExpectBytes(0x986FD4, "\xD9\x05", 2, "Max target distance"))
         SafeWrite32(0x986FD4 + 2, (UInt32)&g_MaxDistSqr_f);           //fld m32 4194304.0 in evaluecombattargets
-    if (ExpectBytes(0x986187, "\xD9\x05", 2))
+    if (ExpectBytes(0x986187, "\xD9\x05", 2, "Combat group update timer"))
         SafeWrite32(0x986187 + 2, (UInt32)&g_CombatGroupUpdateTimer); //fld m32 2.0 in combatgroup::update
 }
 

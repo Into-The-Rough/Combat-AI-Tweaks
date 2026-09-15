@@ -6,7 +6,7 @@ extern "C"
     {
         info->infoVersion = PluginInfo::kInfoVersion;
         info->name = "CombatAITweaksNVSE";
-        info->version = 1;
+        info->version = 102; //1.0.2
         return !nvse->isEditor;
     }
 

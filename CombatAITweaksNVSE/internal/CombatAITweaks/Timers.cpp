@@ -36,16 +36,16 @@ void InitHooks()
 {
     //displacement patches, johnnyguitar 5.28+ redirects the suppressive fire
     //operands the same way and loads after us, so its settings win cleanly
-    if (ExpectBytes(0x97D53C, "\xD9\x05", 2))
+    if (ExpectBytes(0x97D53C, "\xD9\x05", 2, "Initial plan timer"))
         SafeWrite32(0x97D53C + 2, (UInt32)&g_InitialPlanTimer);     //fld m32 0.1 in combatcontroller ctor
-    if (ExpectBytes(0x9D1019, "\xD9\x05", 2))
+    if (ExpectBytes(0x9D1019, "\xD9\x05", 2, "Suppressive fire timer"))
         SafeWrite32(0x9D1019 + 2, (UInt32)&g_SuppressiveFireTimer); //fld m32 2.0 in attackranged case 2
-    if (ExpectBytes(0x9D1068, "\xD9\x05", 2))
+    if (ExpectBytes(0x9D1068, "\xD9\x05", 2, "Suppressive fire timer"))
         SafeWrite32(0x9D1068 + 2, (UInt32)&g_SuppressiveFireTimer); //fld m32 2.0 in attackranged case 3
-    if (ExpectBytes(0x9CC2EB, "\xD9\x05", 2))
+    if (ExpectBytes(0x9CC2EB, "\xD9\x05", 2, "Target unreachable timer"))
         SafeWrite32(0x9CC2EB + 2, (UInt32)&g_TargetUnreachableTimer); //fld m32 2.0 in attackmelee unreachable
 
-    WriteRelJumpChecked(0x97E026, (UInt32)Hook_Update_PlanChangeTimer, "\xD9\xE8\xD9\x1C\x24", 5);
+    WriteRelJumpChecked(0x97E026, (UInt32)Hook_Update_PlanChangeTimer, "\xD9\xE8\xD9\x1C\x24", 5, "Plan change timer");
 }
 
 }

@@ -37,6 +37,7 @@ void MessageHandler(NVSEMessagingInterface::Message* msg)
     case NVSEMessagingInterface::kMessage_NewGame:
         ColdLoadAmmoFix::ResetTimer();
         ExplosiveMinRange::ResetState();
+        EvpCombatFix::ClearState();
         break;
     }
 }

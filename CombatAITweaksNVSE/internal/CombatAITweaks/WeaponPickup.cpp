@@ -29,7 +29,7 @@ void __fastcall Hook_CombatItemSearchCall(void* combatState, void*)
 
 void InitHooks()
 {
-    InstallCallHook(0x998D50, (UInt32)Hook_CombatItemSearchCall, (UInt32*)&CombatItemSearch_Original);
+    InstallCallHook(0x998D50, (UInt32)Hook_CombatItemSearchCall, (UInt32*)&CombatItemSearch_Original, "Weapon pickup under fire cooldown");
 }
 
 }

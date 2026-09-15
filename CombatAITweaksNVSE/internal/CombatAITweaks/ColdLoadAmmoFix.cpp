@@ -13,6 +13,7 @@ typedef bool (__thiscall *HasWeaponMod_t)(void*, UInt32);
 static StartAttack_t StartAttack_Original_AttackRanged = (StartAttack_t)0x8935F0;
 static bool g_FixColdLoadCurrentAmmo = true;
 static float g_ColdLoadCurrentAmmoFixDelay = 0.5f;
+static float g_ColdLoadCurrentAmmoFixWindow = 10.0f;
 static DWORD g_ColdLoadAmmoFixLoadTime = 0;
 
 void ReadSettings()
@@ -21,6 +22,8 @@ void ReadSettings()
     g_ColdLoadCurrentAmmoFixDelay = GetIniFloat("Ranged", "fColdLoadCurrentAmmoFixDelay", 0.5f);
     if (g_ColdLoadCurrentAmmoFixDelay < 0.0f) g_ColdLoadCurrentAmmoFixDelay = 0.0f;
     if (g_ColdLoadCurrentAmmoFixDelay > 5.0f) g_ColdLoadCurrentAmmoFixDelay = 5.0f;
+    g_ColdLoadCurrentAmmoFixWindow = GetIniFloat("Ranged", "fColdLoadCurrentAmmoFixWindow", 10.0f);
+    if (g_ColdLoadCurrentAmmoFixWindow < 0.0f) g_ColdLoadCurrentAmmoFixWindow = 0.0f;
 }
 
 void ResetTimer()
@@ -28,15 +31,18 @@ void ResetTimer()
     g_ColdLoadAmmoFixLoadTime = GetTickCount();
 }
 
-bool DelayElapsed()
+//the broken ammo state this repairs is baked into the save, so the repair only
+//needs to be live for the first few seconds of a session, leaving it armed turns
+//every ordinary dry fire into a forced reload inside the combat procedure update
+bool WithinRepairWindow()
 {
     if (!g_FixColdLoadCurrentAmmo) return false;
     if (!g_ColdLoadAmmoFixLoadTime) return false;
-    if (g_ColdLoadCurrentAmmoFixDelay <= 0.0f) return true;
 
-    DWORD now = GetTickCount();
-    DWORD delay = (DWORD)(g_ColdLoadCurrentAmmoFixDelay * 1000.0f);
-    return (now - g_ColdLoadAmmoFixLoadTime) >= delay;
+    DWORD elapsed = GetTickCount() - g_ColdLoadAmmoFixLoadTime;
+    if (elapsed < (DWORD)(g_ColdLoadCurrentAmmoFixDelay * 1000.0f)) return false;
+    if (g_ColdLoadCurrentAmmoFixWindow <= 0.0f) return true; //0 = never expires
+    return elapsed < (DWORD)(g_ColdLoadCurrentAmmoFixWindow * 1000.0f);
 }
 
 void* GetProcess(void* actor)
@@ -74,7 +80,7 @@ bool __fastcall Hook_StartAttack_AttackRanged(void* actor, void*, UInt32 attackA
     if (actor && weapon && equippedAmmo)
     {
         UInt32 ammoCount = ammoEntry ? *(UInt32*)((UInt8*)ammoEntry + 4) : 0;
-        if ((!ammoEntry || !ammoCount) && DelayElapsed())
+        if ((!ammoEntry || !ammoCount) && WithinRepairWindow())
         {
             bool hasExtendedClip = weaponEntry && ((HasWeaponMod_t)0x4BDA70)(weaponEntry, 2);
             ((ActorReload_t)0x8A8420)(actor, weapon, 0, hasExtendedClip);
@@ -85,7 +91,7 @@ bool __fastcall Hook_StartAttack_AttackRanged(void* actor, void*, UInt32 attackA
 
 void InitHooks()
 {
-    InstallCallHook(0x9D19B2, (UInt32)Hook_StartAttack_AttackRanged, (UInt32*)&StartAttack_Original_AttackRanged);
+    InstallCallHook(0x9D19B2, (UInt32)Hook_StartAttack_AttackRanged, (UInt32*)&StartAttack_Original_AttackRanged, "Cold load ammo repair");
 }
 
 }
